@@ -1,140 +1,87 @@
 # London Tube Arrivals
 
-Display the London Underground Arrivals right on your BusyBar
-
-A JavaScript app for the BUSY Bar, generated from the BUSY JS app template.
-
-## Getting started
-
-```sh
-pnpm install
-pnpm build         # build the app into dist/io.github.dylanexton.london_tube.tgz
-pnpm app:install   # install it on the BUSY Bar connected over USB
-pnpm app:run       # launch the installed app
-```
-
-The app's id is `io.github.dylanexton.london_tube`, set in `src/appmeta/manifest.json`. An id is `<namespace>.<app>`, at most 32 characters, made of Latin letters, digits, underscores, dashes, and dots, and not starting with a dot. If yours still says `app.example`, change it to your own namespace before publishing.
-
-## Layout
-
-`src/` is the app — everything in it is yours to edit.
-
-The entry point is `src/main.ts` (or `src/main.js`). The name is fixed: the build turns it into `scripts/main.js`, the file the BUSY Bar starts. Any imported modules are emitted as separate files alongside it in `scripts/`, unless `pnpm build --bundle` inlines them.
-
-`src/main.ts` is run from top to bottom, not imported: it starts the app by calling `main()` at the end and must not export anything. Imported modules can use standard exports.
+Live London Underground departures on your BUSY Bar, in amber like the dot-matrix boards on the platforms.
 
 ```
-my-app/
-├── src/                          the app
-│   ├── main.ts                   the entry point: function main(), called at the end
-│   ├── appmeta/
-│   │   ├── manifest.json         id, name, version, api_version
-│   │   ├── settings.json         the settings screen — optional
-│   │   ├── icon_front_8x8.png    front icon, 8×8 color — optional
-│   │   └── icon_back_11x11.png   back icon, 11×11 grayscale — optional
-│   ├── images/
-│   ├── animations/
-│   └── sounds/
-├── shared/                       app-level helpers, imported as @shared/*
+1. Upminster    3 m
+2. Tower Hill   7 m
 ```
 
-Both icons are optional; without them a default is used.
+Pick any station on any of the 11 Tube lines and a direction, and the bar shows the next trains, two at a time, refreshed from TfL every 30 seconds. Save up to five favourites and flip between them with one button. The bar needs Wi-Fi; no computer has to stay on.
 
-## Resources
+## Controls
 
-Anything in `src/` that isn't a source file is copied into the package, sorted by what the BUSY Bar can read:
+On the board:
 
-| Extension | Destination |
+| Control | Action |
 | --- | --- |
-| `.png` `.image` | `images/` |
-| `.anim` | `animations/` |
-| `.snd` | `sounds/` |
-| anything else | `resources/` |
+| Wheel | step through the next trains |
+| OK | open the menu |
+| OK (hold) | save this station and direction as a favourite |
+| Start | jump to the next favourite |
+| Back | quit |
 
-A file in `src/images`, `src/animations` or `src/sounds` keeps its folder as long as the BUSY Bar reads its format.
+In the menu, turn the wheel to move, press OK to choose and Back to go up a level. The menu has:
 
-`images/`, `animations/` and `sounds/` hold only those formats. An image, animation or sound in another format — `.jpg`, `.gif`, `.svg`, `.wav`, `.mp3` and the like — goes to `resources/`, and the build warns that the device cannot read it.
-
-Everything the app draws goes through the layout helpers in `@busy-app/busy-lib`: build a tree out of `row` / `column` / `stack`, hand it to `render()`, and send the result with `device.DisplayDraw()`. The screen is 72×16 pixels.
-
-## Input
-
-`listen("input", handler)` delivers the device keys: `ok`, `start` and `back` with a `press` / `release` / `short` / `long` / `repeat` action, and `encoder` with a `delta` of `1` or `-1`. It returns an unbind function.
-
-Use `short` as the default action for a button press: it fires once, after a normal press and release. `press` fires immediately on key down and is followed by `short`, so handling `press` as a tap can react twice. Use `long` and `repeat` for hold gestures.
-
-## Commands
-
-| Command | Description |
-| --- | --- |
-| `pnpm build` | empties `dist/` and builds the package into `dist/io.github.dylanexton.london_tube.tgz` |
-| `pnpm build --emit dir` | leaves the `io.github.dylanexton.london_tube/` folder instead of the `.tgz` |
-| `pnpm build --emit both` | leaves the folder and the `.tgz` |
-| `pnpm build --out <path>` | builds into `<path>` instead, replacing only this app's package there |
-| `pnpm build --tgz-name <name>` | names the `.tgz`, e.g. `"{id}-{version}.tgz"` |
-| `pnpm build --no-minify` | readable output, for debugging |
-| `pnpm build --bundle` | inlines every module into one `main.js` |
-| `pnpm build --addr <host>` | sets the BUSY Bar address the app connects to, `localhost` by default |
-| `pnpm typecheck` | type-checks the app |
-| `pnpm app:install` | installs `dist/io.github.dylanexton.london_tube.tgz` on the BUSY Bar; build it first with `pnpm build` |
-| `pnpm app:uninstall` | removes the app from the BUSY Bar, keeping its settings |
-| `pnpm app:run` | launches the installed app |
-| `pnpm app:stop` | quits the running app |
-
-The four `app:` commands talk to the BUSY Bar connected over USB. For a device connected over Wi-Fi, pass `--addr <host>` with its network IP address or hostname, and `--password <password>` if password protection is enabled:
-
-```sh
-pnpm app:install --addr <host>
-pnpm app:install --addr <host> --password <password>
-```
-
-## Build output
-
-The package folder is named after the app id:
-
-```
-dist/
-└── io.github.dylanexton.london_tube/
-    ├── appmeta/manifest.json
-    ├── scripts/main.js
-    └── images/ animations/ sounds/ resources/
-```
-
-By default the build packs that folder into `dist/io.github.dylanexton.london_tube.tgz`, with the folder itself at the root of the archive, and removes the folder; `--emit dir` keeps only the folder, `--emit both` keeps both. `--tgz-name` gives the archive another name; `{id}` and `{version}` in it are replaced with the manifest values.
-
-## Releasing
-
-Pushing a git tag matching the manifest `version` (e.g. `0.1.0`) builds the app and attaches `io.github.dylanexton.london_tube-<version>.tgz` to a GitHub release. The release notes open with the app's name, id, version and API version. The release fails when the tag differs from the manifest `version`.
-
-## Manifest
-
-`src/appmeta/manifest.json` carries the app's identity and a couple of knobs (see the [apps documentation](https://github.com/busy-app/busybar-firmware/blob/dev/documentation/JavaScript%20Applications.dox.md)):
-
-| Field | Description |
-| --- | --- |
-| `format_version` | manifest format, `1` — required |
-| `id` | up to 32 characters — required |
-| `name` | display name — required |
-| `version` | semver, e.g. `1.0.0` — required |
-| `api_version` | minimum BUSY Bar HTTP API version the app needs, e.g. `27.12.0` — required |
-| `description`, `author` | free form, default `""` |
-| `heap_size_kib` | memory for the app heap, 1–512, default 128 |
-| `debug` | when true, shown only in developer mode, default false |
-
-Raise `heap_size_kib` if the app runs out of memory.
-
-## Node version
-
-The app builds on Node 24 — the version in `.nvmrc` and the range `engines` allows. Node 26 breaks the build and is excluded. With `fnm` or `nvm` installed, `fnm use` / `nvm use` picks the right one up from `.nvmrc`.
+- **Line**, then **Station** (only that line's stations, A to Z; press Start to jump to the next letter), then **Direction** (Northbound, Westbound, Inner Rail and so on, or All directions).
+- **Station** or **Direction** alone, to change just that.
+- **Favourites**: choose one to show it; hold OK on one to delete it.
+- **Save as favourite**.
 
 ## Settings
 
-To give the app a settings screen, add `src/appmeta/settings.json` describing the fields, then read the stored values:
+On the bar's settings screen for the app, or in the bar's web UI:
 
-```ts
-import { loadValues } from "@shared/settings";
+| Setting | Default | |
+| --- | --- | --- |
+| Hold first train | off | keep the next train on the top row; only the bottom row cycles |
+| Page time (s) | 5 | seconds each pair of trains is shown |
+| Refresh (s) | 30 | seconds between TfL updates, 15 to 300 |
+| Text colour | amber `#F08000` | |
+| Sample data | off | built-in sample trains, for trying the app without Wi-Fi |
 
-const values = await loadValues();
+Settings are read when the app starts. The station and direction are chosen in the app's menu and remembered between launches.
+
+## What the board shows
+
+- **Loading...** under the station name while the first update arrives.
+- **No trains** when TfL predicts none in that direction, for example late at night or during a closure.
+- **Can't reach TfL, retrying** when the bar is offline or TfL is down. The app retries after 5, 10, 20 and 40 seconds, then at least every 2 minutes, and keeps showing the last trains it had.
+- At a terminus such as Battersea Power Station, departing trains are listed by direction ("Northbound"), because TfL does not say where a train goes after it turns round.
+
+Arrival data: [Transport for London Unified API](https://api.tfl.gov.uk/). Powered by TfL Open Data. Not affiliated with or endorsed by TfL.
+
+## Development
+
+The app runs on the bar itself, in its JavaScript runtime. It needs Node 24 (see `.nvmrc`) and pnpm 10.34.10 (pinned in `package.json`; `corepack enable` picks it up).
+
+```sh
+pnpm install
+pnpm typecheck
+pnpm test          # unit tests against recorded TfL responses
+pnpm test:sim      # runs the built app against a mocked bar and TfL
+pnpm build         # dist/io.github.dylanexton.london_tube.tgz
+pnpm app:install   # install on the BUSY Bar connected over USB
+pnpm app:run
 ```
 
-`loadValues()` returns `null` when nothing is stored yet — use the defaults.
+Over Wi-Fi, add `--addr <host>` (and `--password <password>` if set) to the `app:` commands. See [docs/TESTING.md](docs/TESTING.md) for testing on a BUSY Bar or BUSY Bar Emulator, and [AGENTS.md](AGENTS.md) for how the code is organised.
+
+| Path | What it is |
+| --- | --- |
+| `src/main.ts` | entry point: ticker, menu, input and lifecycle |
+| `src/stations.ts` | every station of each Tube line, generated by `pnpm stations` |
+| `src/appmeta/` | manifest, settings screen and icons |
+| `tools/generate-stations.mjs` | regenerates `src/stations.ts` from the TfL API |
+| `tools/make-icons.mjs` | regenerates the icons |
+| `tools/simulate.mjs` | runs a built copy of the app in Node with a mocked bar and TfL |
+| `test/` | unit tests, scenario tests and recorded TfL responses |
+| `docs/catalog-manifest.yml` | draft manifest for the BUSY Apps Catalog |
+
+Behind a network that intercepts TLS, run `pnpm stations` as `NODE_OPTIONS=--use-system-ca pnpm stations`.
+
+`.github/workflows/release.yml` builds the package and attaches it to a GitHub release for a tag matching the manifest `version` (e.g. `1.0.0`). Its tag trigger is commented out, so for now it runs only when started by hand; CI (`ci.yml`) is the same.
+
+## License
+
+[MIT](LICENSE)

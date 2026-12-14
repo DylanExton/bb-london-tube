@@ -1,0 +1,42 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "hold_first": {
+      "type": "boolean",
+      "label": "Hold first train",
+      "description": "Keep the next train on the top row; only the bottom row cycles.",
+      "default": false
+    },
+    "scroll_interval": {
+      "type": "integer",
+      "label": "Page time (s)",
+      "description": "Seconds each pair of trains is shown before moving to the next.",
+      "default": 5,
+      "min": 2,
+      "max": 30,
+      "step": 1
+    },
+    "refresh_interval": {
+      "type": "integer",
+      "label": "Refresh (s)",
+      "description": "Seconds between TfL updates.",
+      "default": 30,
+      "min": 15,
+      "max": 300,
+      "step": 5
+    },
+    "text_color": {
+      "type": "color",
+      "label": "Text colour",
+      "description": "Platform boards use amber.",
+      "default": "#F08000"
+    },
+    "test_mode": {
+      "type": "boolean",
+      "label": "Sample data",
+      "description": "Show built-in sample trains instead of live TfL data.",
+      "default": false
+    }
+  }
+}

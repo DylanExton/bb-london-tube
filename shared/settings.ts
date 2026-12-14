@@ -1,33 +1,17 @@
-// Settings values, read through the global the JerryScript runtime provides.
-// Not in @busy-app/busy-lib yet.
+import { device } from "@shared/device";
 
 /** Stored values: a flat field_id → value map. */
 export type SettingsValues = Record<string, unknown>;
 
-interface SettingsApi {
-  load(): Promise<{ values?: SettingsValues } | SettingsValues>;
-  save(values: SettingsValues): Promise<void>;
-}
-
-function api(): SettingsApi | undefined {
-  return (globalThis as { Settings?: SettingsApi }).Settings;
-}
-
-/** Reads the stored values, or null if unavailable. */
-export async function loadValues(): Promise<SettingsValues | null> {
-  const settings = api();
-  if (!settings) return null;
+/**
+ * Reads the app's values from `GET /api/apps/settings`, or null if unavailable.
+ * Apps can only read their settings; the firmware settings screen and the web UI write them.
+ */
+export async function loadValues(appId: string): Promise<SettingsValues | null> {
   try {
-    const result = await settings.load();
-    // The runtime may return the whole config file or just the values.
-    const values = (result as { values?: SettingsValues }).values ?? result;
-    return values as SettingsValues;
+    const doc = await device.AppsSettingsGet({ app_id: appId });
+    return doc.values;
   } catch {
     return null;
   }
-}
-
-/** Saves the values, if the runtime supports it. */
-export async function saveValues(values: SettingsValues): Promise<void> {
-  await api()?.save(values);
 }

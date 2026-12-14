@@ -1,0 +1,57 @@
+# Draft for the BUSY Apps Catalog: copy to applications/io.github.dylanexton.london_tube/manifest.yml in a fork of
+# https://github.com/busy-app/busy-apps-catalog and open a pull request that changes only that file.
+# Before submitting:
+#   - push this repository (public) and set commit_sha to the full 40-character SHA of the commit to publish;
+#   - capture the screenshots listed below into screenshots/ (PNG, 72x16) and commit them before taking the SHA;
+#   - tick the authorship box in the pull request template yourself.
+# name, id, version and author come from src/appmeta/manifest.json; do not add them here.
+
+sourcecode:
+  type: git
+  location:
+    origin: https://github.com/DylanExton/bb-london-tube.git
+    commit_sha: 0000000000000000000000000000000000000000  # 1.0.0, replace with the real SHA
+
+category: info-feeds
+
+short_description: Live London Underground departures in amber, like the boards on the platform.
+
+description: |
+  Live London Underground departures on your BUSY Bar, in amber like the dot-matrix boards on the platforms.
+
+  Pick any station on any of the **11 Tube lines** and a direction, and the bar shows the next trains two at a time, refreshed from TfL every 30 seconds. Only Wi-Fi is needed; no computer has to stay on.
+
+  ## Choosing a station
+
+  Press OK to open the menu, then pick a **line**, a **station** on that line (A to Z; Start jumps to the next letter) and a **direction**: Northbound, Westbound, Inner Rail and so on, or all directions. The choice is remembered between launches.
+
+  ## Favourites
+
+  Hold OK on the board to save the current station and direction. Save up to five, then press Start on the board to flip between them. Manage them under Favourites in the menu.
+
+  ## Settings
+
+  - Hold first train: keep the next train on the top row while the bottom row cycles.
+  - Page time and refresh interval.
+  - Text colour (amber by default).
+  - Sample data, to try the app without Wi-Fi.
+
+  When there are no trains, or TfL cannot be reached, the board says so under the station name and retries with a growing delay.
+
+  Arrival data from the [Transport for London Unified API](https://api.tfl.gov.uk/). Powered by TfL Open Data. Not affiliated with or endorsed by TfL.
+
+controls:
+  start: "On the board: jump to the next favourite.\nIn a station list: jump to the next letter."
+  encoder: "On the board: step through the next trains.\nIn the menu: move through the list."
+  ok: "Press: open the menu, or choose.\nHold on the board: save a favourite. Hold on a favourite: delete it."
+  back: "In the menu: go up a level.\nOn the board: quit."
+
+changelog: |
+  First release: line, station and direction picker covering every Tube station, favourites, and a platform-board style display.
+
+screenshots:
+  - screenshots/1-board.png
+  - screenshots/2-menu.png
+  - screenshots/3-station-picker.png
+  - screenshots/4-direction-picker.png
+  - screenshots/5-no-trains.png

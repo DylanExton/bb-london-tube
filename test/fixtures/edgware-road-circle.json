@@ -1,0 +1,52 @@
+[
+ {
+  "lineId": "circle",
+  "naptanId": "940GZZLUERC",
+  "platformName": "Eastbound - Platform 1",
+  "destinationNaptanId": "940GZZLUERC",
+  "destinationName": "Edgware Road (Circle Line) Underground Station",
+  "towards": "Edgware Road (Circle)",
+  "timeToStation": 59,
+  "stationName": "Edgware Road (Circle Line) Underground Station"
+ },
+ {
+  "lineId": "circle",
+  "naptanId": "940GZZLUERC",
+  "platformName": "Eastbound - Platform 1",
+  "destinationNaptanId": "940GZZLUERC",
+  "destinationName": "Edgware Road (Circle Line) Underground Station",
+  "towards": "Edgware Road (Circle)",
+  "timeToStation": 629,
+  "stationName": "Edgware Road (Circle Line) Underground Station"
+ },
+ {
+  "lineId": "circle",
+  "naptanId": "940GZZLUERC",
+  "platformName": "Eastbound - Platform 1",
+  "destinationNaptanId": "940GZZLUERC",
+  "destinationName": "Edgware Road (Circle Line) Underground Station",
+  "towards": "Edgware Road (Circle)",
+  "timeToStation": 689,
+  "stationName": "Edgware Road (Circle Line) Underground Station"
+ },
+ {
+  "lineId": "circle",
+  "naptanId": "940GZZLUERC",
+  "platformName": "Eastbound - Platform 1",
+  "destinationNaptanId": "940GZZLUERC",
+  "destinationName": "Edgware Road (Circle Line) Underground Station",
+  "towards": "Edgware Road (Circle)",
+  "timeToStation": 1229,
+  "stationName": "Edgware Road (Circle Line) Underground Station"
+ },
+ {
+  "lineId": "circle",
+  "naptanId": "940GZZLUERC",
+  "platformName": "Eastbound - Platform 1",
+  "destinationNaptanId": "940GZZLUERC",
+  "destinationName": "Edgware Road (Circle Line) Underground Station",
+  "towards": "Edgware Road (Circle)",
+  "timeToStation": 1289,
+  "stationName": "Edgware Road (Circle Line) Underground Station"
+ }
+]

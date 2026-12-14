@@ -1,0 +1,30 @@
+[
+ {
+  "lineId": "district",
+  "naptanId": "940GZZLUECT",
+  "platformName": "Westbound - Platform 4",
+  "destinationNaptanId": "940GZZLUWIM",
+  "destinationName": "Wimbledon Underground Station",
+  "towards": "Wimbledon",
+  "timeToStation": 163,
+  "stationName": "Earl's Court Underground Station"
+ },
+ {
+  "lineId": "district",
+  "naptanId": "940GZZLUECT",
+  "platformName": "Westbound - Platform 4",
+  "destinationNaptanId": "940GZZLUWIM",
+  "destinationName": "Wimbledon Underground Station",
+  "towards": "Wimbledon",
+  "timeToStation": 733,
+  "stationName": "Earl's Court Underground Station"
+ },
+ {
+  "lineId": "district",
+  "naptanId": "940GZZLUECT",
+  "platformName": "Westbound - Platform 4",
+  "towards": "Check Front of Train",
+  "timeToStation": 1393,
+  "stationName": "Earl's Court Underground Station"
+ }
+]

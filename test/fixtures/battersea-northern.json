@@ -1,0 +1,102 @@
+[
+ {
+  "lineId": "northern",
+  "naptanId": "940GZZBPSUST",
+  "platformName": "Northbound - Platform 1",
+  "destinationNaptanId": "940GZZBPSUST",
+  "destinationName": "Battersea Power Station Underground Station",
+  "towards": "Battersea via CX",
+  "timeToStation": 331,
+  "stationName": "Battersea Power Station Underground Station"
+ },
+ {
+  "lineId": "northern",
+  "naptanId": "940GZZBPSUST",
+  "platformName": "Northbound - Platform 2",
+  "destinationNaptanId": "940GZZBPSUST",
+  "destinationName": "Battersea Power Station Underground Station",
+  "towards": "Battersea via CX",
+  "timeToStation": 331,
+  "stationName": "Battersea Power Station Underground Station"
+ },
+ {
+  "lineId": "northern",
+  "naptanId": "940GZZBPSUST",
+  "platformName": "Northbound - Platform 2",
+  "destinationNaptanId": "940GZZBPSUST",
+  "destinationName": "Battersea Power Station Underground Station",
+  "towards": "Battersea via CX",
+  "timeToStation": 571,
+  "stationName": "Battersea Power Station Underground Station"
+ },
+ {
+  "lineId": "northern",
+  "naptanId": "940GZZBPSUST",
+  "platformName": "Northbound - Platform 1",
+  "destinationNaptanId": "940GZZBPSUST",
+  "destinationName": "Battersea Power Station Underground Station",
+  "towards": "Battersea via CX",
+  "timeToStation": 571,
+  "stationName": "Battersea Power Station Underground Station"
+ },
+ {
+  "lineId": "northern",
+  "naptanId": "940GZZBPSUST",
+  "platformName": "Northbound - Platform 2",
+  "destinationNaptanId": "940GZZBPSUST",
+  "destinationName": "Battersea Power Station Underground Station",
+  "towards": "Battersea via CX",
+  "timeToStation": 931,
+  "stationName": "Battersea Power Station Underground Station"
+ },
+ {
+  "lineId": "northern",
+  "naptanId": "940GZZBPSUST",
+  "platformName": "Northbound - Platform 1",
+  "destinationNaptanId": "940GZZBPSUST",
+  "destinationName": "Battersea Power Station Underground Station",
+  "towards": "Battersea via CX",
+  "timeToStation": 931,
+  "stationName": "Battersea Power Station Underground Station"
+ },
+ {
+  "lineId": "northern",
+  "naptanId": "940GZZBPSUST",
+  "platformName": "Northbound - Platform 1",
+  "destinationNaptanId": "940GZZBPSUST",
+  "destinationName": "Battersea Power Station Underground Station",
+  "towards": "Battersea via CX",
+  "timeToStation": 1291,
+  "stationName": "Battersea Power Station Underground Station"
+ },
+ {
+  "lineId": "northern",
+  "naptanId": "940GZZBPSUST",
+  "platformName": "Northbound - Platform 2",
+  "destinationNaptanId": "940GZZBPSUST",
+  "destinationName": "Battersea Power Station Underground Station",
+  "towards": "Battersea via CX",
+  "timeToStation": 1291,
+  "stationName": "Battersea Power Station Underground Station"
+ },
+ {
+  "lineId": "northern",
+  "naptanId": "940GZZBPSUST",
+  "platformName": "Northbound - Platform 2",
+  "destinationNaptanId": "940GZZBPSUST",
+  "destinationName": "Battersea Power Station Underground Station",
+  "towards": "Battersea via CX",
+  "timeToStation": 1651,
+  "stationName": "Battersea Power Station Underground Station"
+ },
+ {
+  "lineId": "northern",
+  "naptanId": "940GZZBPSUST",
+  "platformName": "Northbound - Platform 1",
+  "destinationNaptanId": "940GZZBPSUST",
+  "destinationName": "Battersea Power Station Underground Station",
+  "towards": "Battersea via CX",
+  "timeToStation": 1651,
+  "stationName": "Battersea Power Station Underground Station"
+ }
+]
